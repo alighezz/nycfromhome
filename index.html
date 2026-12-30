@@ -14,7 +14,7 @@
    LAYOUT copertina full-bleed; poi bande larghe con righe sottili e griglie */
 :root{color-scheme:light;--bg:#efe9e3;--ink:#2a1e19;--mute:#76665c;--line:#cbbfb4;--esp:#3b2a22;--oro:#d9a54a;--mat:#a65a43;--sal:#6f8467;--pap:#f7f3ef}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -149,7 +149,7 @@ nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* shopping */
 .sg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
-.sg2 figure{margin:0;position:sticky;top:16px}
+.sg2 figure{margin:0;position:sticky;top:64px}
 .sg2 figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .sg2 figcaption{font-size:.8rem;text-transform:uppercase;color:var(--mute);padding-top:8px}
 .shops{display:grid}
@@ -230,6 +230,23 @@ nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
 .ndf button[aria-pressed="true"]{background:var(--pap);color:var(--ink);border-color:var(--pap)}
 .nsrc{font-size:.78rem;color:#d8cbc1;padding-top:14px;padding-bottom:22px;margin:0;border-top:1px solid #57443a}
 @media (max-width:600px){.heads a{grid-template-columns:minmax(0,1fr)}.heads .ar{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}}
+/* scorrimento: colore per sezione, comparse, barra */
+body{transition:background-color .9s ease}
+main>.band:not(.story){background:transparent}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js h2.big.rv{transform:translateY(40px)}
+.js h2.big.rv.in{transform:none}
+.js hr.rule.rv{opacity:1;transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.js hr.rule.rv.in{transform:scaleX(1)}
+.now{position:fixed;left:0;right:0;top:0;z-index:20;height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(5vw,16px);background:color-mix(in srgb,var(--nbg,#efe9e3) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--nink,#2a1e19);transform:translateY(-100%);transition:transform .45s ease,background-color .9s ease,color .9s ease}
+.now.on{transform:none}
+.now a{text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:-.02em}
+.now .sec{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1;overflow:hidden;height:1.2em}
+.now .sec span{display:block;transition:transform .5s ease,opacity .5s ease}
+.now .sec span.out{transform:translateY(-100%);opacity:0}
+.now .bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--oro)}
+@media (prefers-reduced-motion:reduce){.js .rv,.js h2.big.rv,.js hr.rule.rv{opacity:1;transform:none;transition:none}body,.now{transition:none}}
 /* racconti */
 .story{background:var(--esp);color:var(--pap)}
 .sg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -254,6 +271,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
 </head>
 <body>
 
+<div class="now" id="now" aria-hidden="true"><a href="#top" data-t="logo" tabindex="-1">NYC, da casa</a><span class="sec"><span id="nowsec"></span></span><i class="bar"></i></div>
 <header class="hero">
   <img src="img/hero-hd.jpg" alt="One World Trade Center e il Brooklyn Bridge al tramonto, con la giostra illuminata in primo piano" fetchpriority="high">
   <nav aria-label="Sezioni">
@@ -279,7 +297,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
 </header>
 
 <main>
-<section class="band" aria-labelledby="pt">
+<section class="band" aria-labelledby="pt" data-bg="#efe9e3">
  <div class="wrap">
   <h2 class="big" id="pt" data-t="pt">Il progetto</h2>
   <hr class="rule">
@@ -294,7 +312,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band" id="chi-sono" aria-labelledby="ct">
+<section class="band" id="chi-sono" aria-labelledby="ct" data-bg="#f7f1ea">
  <div class="wrap">
   <h2 class="big" id="ct" data-t="ct">Chi sono</h2>
   <hr class="rule">
@@ -310,7 +328,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band watch" id="guarda" aria-labelledby="gt">
+<section class="band watch" id="guarda" aria-labelledby="gt" data-bg="#f3e5c8">
  <div class="wrap">
   <h2 class="big" id="gt" data-t="gt">Guarda</h2>
   <hr class="rule">
@@ -328,7 +346,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band" id="film" aria-labelledby="ft">
+<section class="band" id="film" aria-labelledby="ft" data-bg="#f0ddd2">
  <div class="wrap">
   <div class="fh">
    <h2 class="big mid" id="ft" data-t="ft">Natale a New York</h2>
@@ -353,7 +371,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band music" id="musica" aria-labelledby="mt">
+<section class="band music" id="musica" aria-labelledby="mt" data-bg="#e8dde4">
  <div class="wrap">
   <h2 class="big" id="mt" data-t="mt">Musica</h2>
   <hr class="rule">
@@ -376,7 +394,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
 </section>
 
 
-<section class="band arch" id="architettura" aria-labelledby="at">
+<section class="band arch" id="architettura" aria-labelledby="at" data-bg="#dfe6ec">
  <div class="wrap">
   <h2 class="big" id="at" data-t="at">Architettura</h2>
   <p class="lede" data-t="al">Tre luoghi dove New York è anche una lezione di progetto: come si costruisce lo spazio, come entra la luce, come si muovono le persone.</p>
@@ -384,7 +402,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band news" id="news" aria-labelledby="nt">
+<section class="band news" id="news" aria-labelledby="nt" data-bg="#ebe7e0">
  <div class="wrap">
   <h2 class="big" id="nt">News</h2>
   <hr class="rule">
@@ -409,7 +427,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band" id="shopping" aria-labelledby="st">
+<section class="band" id="shopping" aria-labelledby="st" data-bg="#e2e8dc">
  <div class="wrap">
   <h2 class="big" id="st" data-t="st">Dove comprare<br>New York</h2>
   <hr class="rule">
@@ -422,7 +440,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
   </div>
  </div>
 </section>
-<section class="band story" id="racconti" aria-labelledby="rt">
+<section class="band story" id="racconti" aria-labelledby="rt" data-bg="#3b2a22">
  <div class="wrap sg">
   <figure class="sf"><img src="img/storie.jpg" alt="Una lettera scritta a mano appesa con una molletta tra le lucine, in una vetrina di New York"><figcaption data-t="rc">Storie appese in un negozio di New York</figcaption></figure>
   <div>
@@ -610,6 +628,27 @@ function setLang(l){
 }
 document.querySelector(".lang").onclick=e=>{const b=e.target.closest("[data-l]");if(b&&b.dataset.l!==L)setLang(b.dataset.l)};
 setLang(L);
+/* scorrimento */
+document.documentElement.classList.add("js");
+const SECS=[...document.querySelectorAll("main>.band")];
+const label=sec=>{const a=sec.id&&document.querySelector(`nav a.l[href="#${sec.id}"]`);return a?a.textContent:(sec.querySelector("h2")?.innerText||"").replace(/\s+/g," ").trim()};
+const sel=["h2.big","hr.rule",".lede","figure",".solo",".state",".today","#places","#xmas","#nyfilms","#papers","#shops","#cells",".tracks",".player",".res",".quote",".q2",".strip"];
+SECS.forEach(sec=>sec.querySelectorAll(sel.join(",")).forEach(el=>{if(!el.closest(".rv"))el.classList.add("rv")}));
+const show=el=>el.classList.add("in");
+let cur=null;
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px",threshold:.08});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+ const setSec=sec=>{if(sec===cur)return;cur=sec;const bg=sec.dataset.bg||"#efe9e3";const dark=sec.classList.contains("story");
+  document.body.style.backgroundColor=bg;const n=$("now");n.style.setProperty("--nbg",bg);n.style.setProperty("--nink",dark?"#f7f3ef":"#2a1e19");
+  const sp=$("nowsec");sp.classList.add("out");setTimeout(()=>{sp.textContent=label(sec);sp.classList.remove("out")},220)};
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setSec(e.target)}),{rootMargin:"-45% 0px -54% 0px"});
+ SECS.forEach(sec=>so.observe(sec));
+ const hero=document.querySelector(".hero");
+ new IntersectionObserver(es=>es.forEach(e=>$("now").classList.toggle("on",!e.isIntersecting)),{threshold:0}).observe(hero);
+}else{document.querySelectorAll(".rv").forEach(show)}
+let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const h=document.documentElement;$("now").style.setProperty("--p",(h.scrollTop/(h.scrollHeight-innerHeight||1)).toFixed(4));tk=false})},{passive:true});
+document.addEventListener("click",e=>{if(e.target.closest("[data-l]")&&cur)setTimeout(()=>{$("nowsec").textContent=label(cur)},0)});
 }
 </script>
 </body>
