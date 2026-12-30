@@ -186,6 +186,9 @@ nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
 /* news */
 .news{background:var(--pap)}
 .nh{margin-bottom:22px}
+.ncover{margin:0 0 clamp(24px,4vw,40px)}
+.ncover img{width:100%;aspect-ratio:2033/504;object-fit:cover}
+@media (max-width:700px){.ncover{margin-inline:calc(-1*max(5vw,16px))}.ncover img{aspect-ratio:16/9;object-position:72% 50%}}
 .nnote{font-size:.85rem;color:var(--mute);margin:0 0 18px}
 .papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink)}
 .paper{display:flex;flex-direction:column;gap:10px;padding:22px 20px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-decoration:none;min-height:230px}
@@ -384,6 +387,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
 
 <section class="band news" id="news" aria-labelledby="nt">
  <div class="wrap">
+  <figure class="ncover"><img src="img/news-cover.jpg" alt="Copie del New York Times una sopra l'altra, con la testata in primo piano" loading="lazy"></figure>
   <h2 class="big" id="nt">News</h2>
   <div class="fh nh">
    <p class="lede" id="nlede"></p>
