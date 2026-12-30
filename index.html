@@ -200,6 +200,34 @@ nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
 .paper .pf i{font-style:normal;text-decoration:underline;text-underline-offset:4px}
 .paper:hover .pn{color:var(--mat)}
 @media (max-width:900px){.papers{grid-template-columns:minmax(0,1fr)}.paper{border-right:0;min-height:0}}
+.today{background:var(--esp);color:var(--pap);padding:clamp(20px,3vw,32px);margin-bottom:28px}
+.th{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.tk{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#d8cbc1;margin:0 0 6px}
+.tt{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1;margin:0}
+.today .btn.dark{background:var(--pap);color:var(--ink);border-color:var(--pap)}
+.today .btn.dark:hover{background:var(--oro);border-color:var(--oro)}
+.heads{list-style:none;margin:0;padding:0}
+.heads li{border-top:1px solid #57443a}
+.heads a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;text-decoration:none}
+.heads .hs{grid-column:1/-1;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:#d8cbc1;display:flex;gap:8px;align-items:center}
+.heads .hs i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.heads b{font-family:"Crimson Text",Georgia,serif;font-weight:400;font-size:1.3rem;line-height:1.2}
+.heads p{grid-column:1;margin:0;font-size:.9rem;line-height:1.4;color:#e7ddd5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.heads .ar{grid-column:2;grid-row:2/4;align-self:center;font-size:.75rem;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.heads a:hover b{color:var(--oro)}
+.heads .empty{padding:16px 0;color:#e7ddd5;font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.15rem}
+.ndlg{border:0;padding:0;width:min(640px,calc(100% - 24px));max-height:min(86vh,900px);background:var(--esp);color:var(--pap);overflow:auto}
+.ndlg::backdrop{background:rgba(20,14,12,.6)}
+.ndlg>*{padding-inline:clamp(18px,3vw,30px)}
+.ndh{display:flex;justify-content:space-between;align-items:start;gap:12px;padding-top:22px;position:sticky;top:0;background:var(--esp);padding-bottom:12px;z-index:1}
+.ndh h3{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:400;font-size:2.1rem;line-height:1;margin:0}
+.ndx{font:inherit;font-size:1.8rem;line-height:1;width:44px;height:44px;border-radius:50%;border:1px solid #57443a;background:transparent;color:var(--pap);cursor:pointer;flex:none}
+.ndx:hover{background:var(--oro);color:var(--ink);border-color:var(--oro)}
+.ndf{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px}
+.ndf button{font:inherit;font-size:.8rem;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #57443a;background:transparent;color:var(--pap);cursor:pointer}
+.ndf button[aria-pressed="true"]{background:var(--pap);color:var(--ink);border-color:var(--pap)}
+.nsrc{font-size:.78rem;color:#d8cbc1;padding-top:14px;padding-bottom:22px;margin:0;border-top:1px solid #57443a}
+@media (max-width:600px){.heads a{grid-template-columns:minmax(0,1fr)}.heads .ar{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}}
 /* racconti */
 .story{background:var(--esp);color:var(--pap)}
 .sg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -361,7 +389,17 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
    <p class="lede" id="nlede"></p>
    <p class="nnote" id="nnote"></p>
   </div>
+  <div class="today" id="today" aria-live="polite">
+   <div class="th"><div><p class="tk" id="tk"></p><h3 class="tt" id="tt"></h3></div><button class="btn dark" type="button" id="tall"></button></div>
+   <ol class="heads" id="theads"></ol>
+  </div>
   <div class="papers" id="papers"></div>
+  <dialog class="ndlg" id="ndlg" aria-labelledby="ndt">
+   <div class="ndh"><div><p class="tk" id="ndk"></p><h3 id="ndt"></h3></div><button type="button" class="ndx" id="ndx" aria-label="Close">×</button></div>
+   <div class="ndf" id="ndf" role="group"></div>
+   <ol class="heads" id="nlist"></ol>
+   <p class="nsrc" id="nsrc"></p>
+  </dialog>
  </div>
 </section>
 
@@ -483,10 +521,37 @@ const NW=[
  {n:"Time Out New York",u:"https://www.timeout.com/newyork",k:"Guida alla città",ke:"City guide",w:"Cosa fare stasera, nel weekend, a Natale: eventi, mostre, locali nuovi.",we:"What to do tonight, this weekend, at Christmas: events, shows, new places.",r:"Things to do e le liste di stagione",re:"Things to do and the seasonal lists",f:2},
  {n:"Gothamist",u:"https://gothamist.com/",k:"Notizie locali",ke:"Local news",w:"Le notizie di New York raccontate da chi ci vive, dalla metro al meteo.",we:"New York news told by people who live there, from the subway to the weather.",r:"Le notizie del giorno, quartiere per quartiere",re:"Today's news, neighbourhood by neighbourhood",f:2}
 ];
+const NEWS={items:null,err:false,f:"all"};
+const SCOL={nyt:"#d9a54a",gothamist:"#6f8467",newyorker:"#a65a43"};
+function ago(d){if(!d)return"";const m=Math.max(1,Math.round((Date.now()-d)/60000));if(m<60)return tr(m+" min fa",m+" min ago");const h=Math.round(m/60);if(h<24)return tr(h+(h===1?" ora fa":" ore fa"),h+(h===1?" hour ago":" hours ago"));const g=Math.round(h/24);return tr(g+(g===1?" giorno fa":" giorni fa"),g+(g===1?" day ago":" days ago"))}
+function headLi(x){return `<li><a href="${esc(x.link)}" target="_blank" rel="noopener"><span class="hs"><i style="background:${SCOL[x.sid]||"#8a8d93"}"></i>${esc(x.source)}${x.date?" · "+ago(x.date):""}</span><b>${esc(x.title)}</b>${x.summary?`<p>${esc(x.summary)}</p>`:""}<span class="ar">${tr("Leggi","Read")} →</span></a></li>`}
+function headMsg(){return `<li class="empty">${NEWS.err?tr("Le notizie non si caricano in questo momento. Puoi leggerle direttamente sui giornali qui sotto.","The news won't load right now. You can read it straight from the papers below."):tr("Carico le notizie del giorno…","Loading today's news…")}</li>`}
+function byDate(a){return a.slice().sort((x,y)=>(y.date||0)-(x.date||0))}
+function topMix(items,n){const seen={},out=[];for(const x of byDate(items)){if((seen[x.sid]||0)<2&&out.length<n){out.push(x);seen[x.sid]=(seen[x.sid]||0)+1}}return out}
+function drawNews(){
+ const today=new Date().toLocaleDateString(L==="en"?"en-US":"it-IT",{weekday:"long",day:"numeric",month:"long"});
+ $("tk").textContent=today;$("tt").textContent=tr("Oggi a New York","Today in New York");
+ $("tall").textContent=tr("Tutte le notizie","All the news");$("tall").style.display=NEWS.items?"":"none";
+ $("theads").innerHTML=NEWS.items?topMix(NEWS.items,3).map(headLi).join(""):headMsg();
+ $("ndk").textContent=today;$("ndt").textContent=tr("Oggi a New York","Today in New York");$("ndx").setAttribute("aria-label",tr("Chiudi","Close"));
+ const srcs=NEWS.items?[...new Set(NEWS.items.map(x=>x.sid))]:[];
+ $("ndf").setAttribute("aria-label",tr("Filtra per giornale","Filter by paper"));
+ $("ndf").innerHTML=srcs.length>1?[`<button type="button" data-f="all" aria-pressed="${NEWS.f==="all"}">${tr("Tutte","All")}</button>`].concat(srcs.map(s=>`<button type="button" data-f="${s}" aria-pressed="${NEWS.f===s}">${esc(NEWS.items.find(x=>x.sid===s).source)}</button>`)).join(""):"";
+ const list=NEWS.items?byDate(NEWS.items.filter(x=>NEWS.f==="all"||x.sid===NEWS.f)):[];
+ $("nlist").innerHTML=NEWS.items?list.map(headLi).join(""):headMsg();
+ $("nsrc").textContent=tr("Titoli dai feed pubblici dei giornali, aggiornati circa ogni 15 minuti. Gli articoli si aprono sui loro siti, alcuni con abbonamento.","Headlines from the papers' public feeds, refreshed about every 15 minutes. Articles open on their own sites, some behind a subscription.");
+}
+function loadNews(){fetch("/api/news").then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d.items||!d.items.length)throw 0;NEWS.items=d.items;NEWS.err=false;drawNews()}).catch(()=>{NEWS.err=true;drawNews()})}
+$("tall").onclick=()=>{const d=$("ndlg");if(d.showModal)d.showModal();else d.setAttribute("open","")};
+$("ndx").onclick=()=>$("ndlg").close();
+$("ndlg").addEventListener("click",e=>{if(e.target===$("ndlg"))$("ndlg").close()});
+$("ndf").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;NEWS.f=b.dataset.f;drawNews()};
+loadNews();
 function drawData(){
  $("nlede").textContent=tr("Per sentire New York ogni mattina: le testate da leggere con il caffè, e cosa cercare in ognuna.","To feel New York every morning: the papers to read with your coffee, and what to look for in each.");
  $("nnote").textContent=tr("I link aprono i siti delle testate. Alcuni chiedono un abbonamento dopo qualche articolo gratuito.","Links open each publication's site. Some ask for a subscription after a few free articles.");
  const fl=f=>[tr("Abbonamento","Subscription"),tr("Alcuni articoli gratis","Some free articles"),tr("Gratis","Free")][f];
+ drawNews();
  $("papers").innerHTML=NW.map(x=>`<a class="paper" href="${x.u}" target="_blank" rel="noopener"><p class="pk">${esc(tr(x.k,x.ke))}</p><h3 class="pn">${esc(x.n)}</h3><p class="pw">${esc(tr(x.w,x.we))}</p><p class="pr"><b>${tr("Da leggere","Read for")}</b>${esc(tr(x.r,x.re))}</p><span class="pf"><span>${fl(x.f)}</span><i>${tr("Leggi","Read")} →</i></span></a>`).join("");
  $("shops").innerHTML=SH.map(x=>`<article class="shop"><h3>${esc(x[0])}</h3><p class="why">${esc(tr(x[1],x[3]))}</p><p class="where"><b>${tr("Dove","Where")}</b>${esc(tr(x[2],x[4]))}</p></article>`).join("");
  $("places").innerHTML=PL.map(x=>`<article class="place"><div><h3>${esc(x.n)}</h3><p class="meta">${esc(tr(x.m,x.me||x.m))}</p><p class="why">${esc(tr(x.w,x.we))}</p><ul>${x.d.map(d=>`<li><b>${esc(tr(d[0],d[2]))}</b>${esc(tr(d[1],d[3]))}</li>`).join("")}</ul></div><div><div class="roll">${x.f.map(f=>`<figure><img src="img/${f[0]}.jpg" alt="${esc(tr(f[1],f[2]))}"><figcaption>${esc(tr(f[1],f[2]))}</figcaption></figure>`).join("")}</div>${x.f.length>2?`<p class="hint">${tr("Scorri le foto di lato →","Swipe the photos sideways →")}</p>`:''}</div></article>`).join("");
