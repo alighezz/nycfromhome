@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC, from home</title>
+<style>@font-face{font-family:"Crimson Text";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/CrimsonText-Italic.ttf) format("truetype")}@font-face{font-family:"Crimson Text";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/CrimsonText-Regular.ttf) format("truetype")}</style>
+<style>
+/* VOICE  editoriale, calmo, emotivo: una rivista di interni che parla di New York
+   IDEA   il magazine di una newyorkese a distanza: copertina, manifesto, rubriche
+   PICTURE la tua foto dello skyline a tutto schermo con il titolo enorme sopra
+   COLOUR greige caldo, espresso, oro tramonto; mattone e salvia come note
+   TYPE   Helvetica Neue maiuscolo compatto + Crimson Text corsivo per le frasi
+   LAYOUT copertina full-bleed; poi bande larghe con righe sottili e griglie */
+:root{color-scheme:light;--bg:#efe9e3;--ink:#2a1e19;--mute:#76665c;--line:#cbbfb4;--esp:#3b2a22;--oro:#d9a54a;--mat:#a65a43;--sal:#6f8467;--pap:#f7f3ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.it{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cap{text-transform:uppercase;letter-spacing:-.02em}
+h2.big{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.92;font-weight:700;letter-spacing:-.045em;text-transform:uppercase;margin:0 0 18px}
+.rule{border:0;border-top:1px solid var(--line);margin:0 0 34px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
+/* copertina */
+.hero{position:relative;min-height:min(100svh,880px);color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:18px max(5vw,16px) 26px;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,14,12,.55),rgba(20,14,12,.05) 35%,rgba(20,14,12,.1) 60%,rgba(20,14,12,.6))}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
+nav .logo{font-weight:700;font-size:1.15rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+nav a.l{font-size:.82rem;text-transform:uppercase;text-decoration:none;letter-spacing:.01em;padding:8px 0}
+nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
+.cover{align-self:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:end;margin-top:6vh}
+.cover h1{margin:0;font-size:clamp(3.6rem,13vw,11rem);line-height:.84;font-weight:700;letter-spacing:-.06em;text-transform:uppercase}
+.cover h1 span{display:block}
+.cover h1 .in{padding-left:12vw}
+.cover h1 .it{font-size:.8em;letter-spacing:-.02em;padding-left:16vw;line-height:.95;white-space:nowrap}
+.cover p{margin:0;font-size:1.05rem;line-height:1.4}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid currentColor;border-radius:999px;font-size:.85rem;text-transform:uppercase;text-decoration:none;letter-spacing:.01em;background:transparent;color:inherit;cursor:pointer;font-family:inherit}
+.btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.dark{background:var(--ink);color:var(--pap);border-color:var(--ink)}
+.btn.dark:hover{background:var(--oro);color:var(--ink);border-color:var(--oro)}
+.cover .btn{margin-top:18px}
+.foot{display:flex;justify-content:space-between;gap:16px;font-size:.82rem;opacity:.9}
+
+.lang{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;margin-left:4px}
+.lang button{font:inherit;color:inherit;background:none;border:0;padding:8px 4px;cursor:pointer;opacity:.6;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.lang span{opacity:.5}
+/* manifesto */
+.mani{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.state{font-size:clamp(1.25rem,2.3vw,1.7rem);line-height:1.22;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 28px}
+.state b{font-weight:700}
+.quote{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.2;margin:0;color:var(--mat)}
+.solo{width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 40px}
+.strip figure{margin:0}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.strip figcaption{font-size:.8rem;text-transform:uppercase;color:var(--mute);padding-top:8px;border-top:1px solid var(--line);margin-top:10px}
+.strip figcaption span{font-family:"Crimson Text",Georgia,serif;font-style:italic;text-transform:none;font-size:1rem;color:var(--ink)}
+.story .sf{margin:0}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story figcaption{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1rem;color:#d8cbc1;padding-top:10px;border-top:1px solid #57443a;margin-top:12px}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,72px)}
+.cell{border:1px solid var(--line);margin:-1px 0 0 -1px;padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.cell small{font-size:.85rem;color:var(--mute);max-width:22ch;line-height:1.35}
+.cell b{font-size:clamp(2.8rem,5vw,4.2rem);font-weight:500;letter-spacing:-.05em;line-height:1}
+.cell .k{display:flex;justify-content:space-between;align-items:end}
+.cell.esp{background:var(--esp);color:var(--pap);border-color:var(--esp)}
+.cell.esp small{color:#d8cbc1}
+.cell.esp span{text-decoration:underline;text-underline-offset:4px;font-size:.82rem;text-transform:uppercase}
+.cell:hover:not(.esp) b{color:var(--mat)}
+
+/* guarda */
+.watch{background:var(--pap)}
+.wg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.lede{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.35rem;line-height:1.3;margin:0 0 30px;max-width:30ch}
+.lbl{font-size:.8rem;text-transform:uppercase;color:var(--mute);margin:0 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.lbl span{text-transform:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.o{font:inherit;font-size:.95rem;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.o i{width:9px;height:9px;border-radius:50%;flex:none}
+.o[aria-pressed="true"]{background:var(--ink);color:var(--pap);border-color:var(--ink)}
+.o:hover{border-color:var(--ink)}
+.off{opacity:.35;pointer-events:none}
+.msg{color:var(--mute);font-size:.9rem;min-height:1.4em;margin:10px 0 0}
+.res{background:var(--esp);color:var(--pap);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;min-height:100%}
+.res .dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.3rem;color:#fff}
+.res .md{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.res .who{font-size:.85rem;text-transform:uppercase;color:#d8cbc1;margin:0}
+.res h3{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.08;margin:0}
+.res p{margin:0;color:#e7ddd5;max-width:46ch}
+.res .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+.res .btn:hover{background:var(--oro);border-color:var(--oro)}
+.res.empty h3{opacity:.85}
+
+/* film */
+.fh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:end;margin-bottom:28px}
+.fh p{margin:0 0 18px}
+.films{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.films::-webkit-scrollbar{display:none}
+.film{flex:0 0 clamp(240px,24vw,290px);scroll-snap-align:start;display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:16px;background:var(--pap);border:1px solid var(--line)}
+.film .n{width:9px;height:9px;border-radius:50%;background:var(--mat);margin-top:5px}
+.era{margin:26px 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.era h3{margin:0;font-size:1.5rem;text-transform:uppercase;letter-spacing:-.03em}
+.era span{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.1rem;color:var(--mute)}
+.mod .film .n{background:var(--sal)}
+.big.mid{font-size:clamp(2rem,4.6vw,3.4rem)}
+.film .on span{white-space:normal}
+.strip img{aspect-ratio:1/1}
+.sub{margin-top:clamp(40px,6vw,72px);padding-top:14px;border-top:3px solid var(--line)}
+.film h3{margin:0;font-size:1rem;line-height:1.15;letter-spacing:-.02em;text-transform:uppercase}
+.film small{display:block;color:var(--mute);font-size:.85rem;margin-top:4px}
+.film .why{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.28;margin:8px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.film .where{font-size:.82rem;margin:0 0 8px;color:var(--mute)}
+.film .where b{display:none;font-size:.75rem;text-transform:uppercase;color:var(--mute);margin-right:6px;font-weight:400}
+.film a{font-size:.8rem;text-transform:uppercase;text-underline-offset:4px}
+.film a:hover{color:var(--mat)}
+
+.film .on{font-size:.82rem;margin:0 0 8px}
+.film .on b{display:none;font-size:.75rem;text-transform:uppercase;color:var(--mute);margin-right:6px;font-weight:400}
+.film .on span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:.82rem;white-space:nowrap}
+.note{font-size:.85rem;color:var(--mute);margin:26px 0 0}
+
+/* musica */
+.music{background:var(--pap)}
+.mg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.player{display:block;position:relative;aspect-ratio:16/9;background:var(--esp);color:var(--pap);text-decoration:none;overflow:hidden}
+.player .eq{position:absolute;left:0;right:0;bottom:0;height:45%;display:flex;align-items:flex-end;gap:3px;padding:0 22px;opacity:.55}
+.player .eq i{flex:1;background:var(--oro);border-radius:2px 2px 0 0}
+.player .pl{position:absolute;left:22px;top:22px;width:64px;height:64px;border-radius:50%;background:var(--pap);display:grid;place-items:center}
+.player .pl::after{content:"";margin-left:6px;border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.player .tx{position:absolute;right:22px;top:22px;left:110px;text-align:right}
+.player .tx small{display:block;font-size:.8rem;text-transform:uppercase;color:#d8cbc1}
+.player .tx b{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.1}
+.player:hover .pl{background:var(--oro)}
+.tracks{display:grid}
+.track{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.track .n{font-family:"Crimson Text",Georgia,serif;font-size:2rem;line-height:1;color:var(--mat)}
+.track h3{margin:0;font-size:1.05rem;text-transform:uppercase;letter-spacing:-.02em;line-height:1.15}
+.track p{margin:6px 0 0;font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.1rem;line-height:1.3}
+.track small{display:block;margin-top:8px;font-size:.8rem;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.track:hover h3{color:var(--mat)}
+
+/* shopping */
+.sg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.sg2 figure{margin:0;position:sticky;top:16px}
+.sg2 figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.sg2 figcaption{font-size:.8rem;text-transform:uppercase;color:var(--mute);padding-top:8px}
+.shops{display:grid}
+.shop{padding:20px 0;border-top:1px solid var(--line)}
+.shop h3{margin:0;font-size:1.2rem;text-transform:uppercase;letter-spacing:-.02em;line-height:1.1}
+.shop .why{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.3;margin:8px 0}
+.shop .where{font-size:.9rem;margin:0}
+.shop .where b{font-size:.75rem;text-transform:uppercase;color:var(--mute);margin-right:6px;font-weight:400}
+
+/* chi sono */
+.me{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.me .q2{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;color:var(--mat);margin:0 0 18px}
+.me p{margin:0 0 16px;max-width:56ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;text-transform:uppercase}
+
+/* architettura */
+.arch{background:var(--pap)}
+.place{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:34px 0;border-top:1px solid var(--line)}
+.place h3{margin:0;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:.95;letter-spacing:-.045em;text-transform:uppercase}
+.place .meta{font-size:.85rem;color:var(--mute);margin:8px 0 14px;text-transform:uppercase}
+.place .why{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.2rem;line-height:1.3;margin:0 0 14px}
+.place ul{margin:0;padding:0;list-style:none;font-size:.95rem}
+.place li{padding:8px 0;border-top:1px solid var(--line)}
+.place li b{font-size:.75rem;text-transform:uppercase;color:var(--mute);font-weight:400;display:block}
+.roll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.roll::-webkit-scrollbar{display:none}
+.roll figure{margin:0;flex:0 0 clamp(220px,26vw,320px);scroll-snap-align:start}
+.roll img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.roll figcaption{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:.98rem;color:var(--mute);padding-top:8px}
+.hint{font-size:.8rem;color:var(--mute);margin:10px 0 0}
+@media (max-width:900px){.me,.place{grid-template-columns:minmax(0,1fr)}.roll figure{flex-basis:72%}}
+
+/* racconti */
+.story{background:var(--esp);color:var(--pap)}
+.sg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.story h2.big{color:var(--pap)}
+.story .q{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:0 0 22px}
+.story .q span{color:var(--oro);display:block}
+.story p{color:#e7ddd5;max-width:52ch}
+.story .btn:hover{background:var(--oro);border-color:var(--oro);color:var(--ink)}
+
+footer{background:var(--esp);color:var(--pap);padding:0 max(5vw,16px) 28px;overflow:hidden;border-top:1px solid #57443a}
+footer .mega{font-weight:700;text-transform:uppercase;letter-spacing:-.06em;font-size:clamp(4rem,17vw,15rem);line-height:.8;white-space:nowrap;margin:28px 0 22px;color:#4d392f}
+footer .fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.82rem;color:#cdbfb4}
+footer .fl a{text-decoration:none;text-transform:uppercase}
+
+@media (max-width:900px){.mg,.sg2{grid-template-columns:minmax(0,1fr)}.sg2 figure{position:static}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.wg,.mani,.sg{grid-template-columns:minmax(0,1fr)}.fh{grid-template-columns:minmax(0,1fr)}.solo{max-width:560px}}
+@media (max-width:900px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip figure{flex:0 0 68%;scroll-snap-align:start}}
+.swipe{display:none;font-size:.8rem;color:var(--mute);margin:-28px 0 34px}
+@media (max-width:900px){.swipe{display:block}}
+@media (max-width:700px){.films{grid-template-columns:minmax(0,1fr)}.cover{grid-template-columns:minmax(0,1fr)}.cover h1 .in{padding-left:8vw}.cover h1 .it{padding-left:14vw}nav a.l{font-size:.75rem;padding:4px 0}nav{gap:2px 18px}nav .logo{flex-basis:calc(100% - 96px);order:-2;margin-bottom:0}nav .lang{order:-1;margin-left:auto}.hero{min-height:640px}.hero>img{object-position:40% 40%}}
+@media (max-width:420px){.cells{grid-template-columns:minmax(0,1fr)}.cell{min-height:140px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/hero-hd.jpg" alt="One World Trade Center e il Brooklyn Bridge al tramonto, con la giostra illuminata in primo piano" fetchpriority="high">
+  <nav aria-label="Sezioni">
+    <a class="logo" href="#top" data-t="logo">NYC, da casa</a>
+    <a class="l" href="#chi-sono" data-t="n_chi-sono">Chi sono</a>
+    <a class="l" href="#guarda" data-t="n_guarda">Guarda</a>
+    <a class="l" href="#film" data-t="n_film">Film</a>
+    <a class="l" href="#musica" data-t="n_musica">Musica</a>
+    <a class="l" href="#architettura" data-t="n_architettura">Architettura</a>
+    <a class="l" href="#shopping" data-t="n_shopping">Shopping</a>
+    <a class="l" href="#racconti" data-t="n_racconti">Racconti</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><span aria-hidden="true">|</span><button type="button" data-l="it">IT</button></span>
+  </nav>
+  <div class="cover" id="top">
+    <h1 data-t="h1"><span>New York,</span><span class="in">vissuta</span><span class="it">da casa.</span></h1>
+    <div>
+      <p data-t="hp">Non una guida e nemmeno una mappa. Un modo per sentire la città, ovunque tu sia.</p>
+      <a class="btn" href="#guarda" data-t="hb">Trova il tuo mood</a>
+    </div>
+  </div>
+  <div class="foot"><span data-t="hf1">Scorri per entrare</span><span data-t="hf2">Brooklyn Bridge Park, al tramonto</span></div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="pt">
+ <div class="wrap">
+  <h2 class="big" id="pt" data-t="pt">Il progetto</h2>
+  <hr class="rule">
+  <div class="mani">
+   <div>
+    <p class="state" data-t="ps">New York non si visita, si sente. Qui la racconto come la vivo io: <b>dalle luci che si accendono al tramonto ai video, ai film e ai suoni</b> che ti portano dentro la città anche quando sei lontano.</p>
+    <p class="quote">Some cities fade at night. New York lights up.</p>
+   </div>
+   <img class="solo" src="img/bryant.jpg" alt="Grattacieli di Midtown visti dal basso vicino a Bryant Park, con il Chrysler Building in fondo">
+  </div>
+  <div class="cells" id="cells"></div>
+ </div>
+</section>
+
+<section class="band" id="chi-sono" aria-labelledby="ct">
+ <div class="wrap">
+  <h2 class="big" id="ct" data-t="ct">Chi sono</h2>
+  <hr class="rule">
+  <div class="me">
+   <p class="state" data-t="cs">Sono italiana, di Como. Ho una passione che non si spegne <b>per New York e per l'America</b>: le sue città, le sue strade che non finiscono mai, i suoi paesaggi immensi.</p>
+   <div>
+    <p class="q2" data-t="cq">Da Como a Manhattan, con gli occhi sempre all'insù.</p>
+    <p data-t="c1">Guardo le città con gli occhi di chi ama il design, l'architettura e l'ingegneria. Mi chiedo come sta in piedi un grattacielo, perché una facciata ti emoziona, come una piazza cambia quando arriva la luce del tramonto.</p>
+    <p data-t="c2">È questo lo sguardo che porto qui: New York raccontata dai dettagli, per chi la vive da lontano e per chi un giorno ci andrà.</p>
+    <div class="tags" data-t="tags"><span>Design</span><span>Architettura</span><span>Ingegneria</span><span>Paesaggi americani</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band watch" id="guarda" aria-labelledby="gt">
+ <div class="wrap">
+  <h2 class="big" id="gt" data-t="gt">Guarda</h2>
+  <hr class="rule">
+  <div class="wg">
+   <div>
+    <p class="lede" data-t="gl">Scegli i creator e il mood della giornata: ti dico cosa guardare per sentirti a New York.</p>
+    <p class="lbl" data-t="gc">Creator <span>· anche più di uno</span></p>
+    <div class="opts" id="chs" role="group" aria-label="Creator"></div>
+    <p class="lbl" data-t="gm">Che giornata vuoi vivere?</p>
+    <div class="opts" id="moods" role="group" aria-label="Mood"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+   </div>
+   <div class="res" id="res" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="film" aria-labelledby="ft">
+ <div class="wrap">
+  <div class="fh">
+   <h2 class="big mid" id="ft" data-t="ft">Natale a New York</h2>
+   <p class="lede" data-t="fl">Coperta, cioccolata calda e uno di questi film. Per ognuno, i posti che ritroverai se un giorno ci vai davvero.</p>
+  </div>
+  <div class="strip">
+   <figure><img src="img/finestra.jpg" alt="Finestre illuminate di un palazzo di Manhattan all'imbrunire, con un albero di Natale acceso"><figcaption data-t="sc0">Manhattan <span>· un albero alla finestra</span></figcaption></figure>
+   <figure><img src="img/rockefeller.jpg" alt="L'albero di Natale del Rockefeller Center con la pista di pattinaggio"><figcaption data-t="sc1">Rockefeller Center <span>· in Mamma, ho riperso l'aereo ed Elf</span></figcaption></figure>
+   <figure><img src="img/library.jpg" alt="L'albero di Natale nella Astor Hall della New York Public Library"><figcaption data-t="sc2">New York Public Library <span>· Astor Hall a Natale</span></figcaption></figure>
+   <figure><img src="img/wallst.jpg" alt="L'ingresso della Borsa di New York a Wall Street decorato per Natale"><figcaption data-t="sc3">Wall Street <span>· la Borsa vestita a festa</span></figcaption></figure>
+  </div>
+  <p class="swipe" data-t="sw">Scorri le foto di lato →</p>
+  <div id="xmas"></div>
+  <div class="sub">
+   <div class="fh">
+    <h2 class="big mid" data-t="nyh">New York sul grande schermo</h2>
+    <p class="lede" data-t="nyl">Non solo Natale: i film che hanno reso New York un sogno, tra uffici di moda, musei che si svegliano di notte e furti al Met Gala.</p>
+   </div>
+   <div id="nyfilms"></div>
+  </div>
+  <p class="note" data-t="fn">Dove vederli in Italia: disponibilità controllata a novembre 2026, i cataloghi cambiano spesso.</p>
+ </div>
+</section>
+
+<section class="band music" id="musica" aria-labelledby="mt">
+ <div class="wrap">
+  <h2 class="big" id="mt" data-t="mt">Musica</h2>
+  <hr class="rule">
+  <div class="mg">
+   <div>
+    <p class="lede" data-t="ml">Metti le cuffie, spegni la luce grande. Questi set ti portano su un rooftop di Manhattan.</p>
+    <a class="player" href="https://youtu.be/dHU8B76kR_s" target="_blank" rel="noopener" aria-label="Ascolta il set R&amp;B su YouTube">
+     <span class="pl"></span>
+     <span class="tx" data-t="mp"><small>In primo piano</small><b>Il set R&amp;B per una serata lenta, a luci basse</b></span>
+     <span class="eq" id="eq" aria-hidden="true"></span>
+    </a>
+   </div>
+   <div class="tracks">
+    <a class="track" href="https://www.youtube.com/live/95eCxDuDIRA" target="_blank" rel="noopener"><span class="n">1</span><div data-t="t1"><h3>Cosmic Gate · New York City Sunset Set</h3><p>Un live al tramonto con lo skyline alle spalle: trance melodica mentre la città si accende.</p><small>Ascolta su YouTube</small></div></a>
+    <a class="track" href="https://youtu.be/eblhIMZkQE0" target="_blank" rel="noopener"><span class="n">2</span><div data-t="t2"><h3>Un altro set da ascoltare</h3><p>Scelto da me per restare nel mood della notte newyorkese.</p><small>Ascolta su YouTube</small></div></a>
+    <a class="track" href="https://www.youtube.com/results?search_query=NYC+rooftop+DJ+set" target="_blank" rel="noopener"><span class="n">+</span><div data-t="t3"><h3>Altri DJ set a New York</h3><p>Rooftop, Brooklyn, vinili: una ricerca pronta per continuare.</p><small>Cerca su YouTube</small></div></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<section class="band arch" id="architettura" aria-labelledby="at">
+ <div class="wrap">
+  <h2 class="big" id="at" data-t="at">Architettura</h2>
+  <p class="lede" data-t="al">Tre luoghi dove New York è anche una lezione di progetto: come si costruisce lo spazio, come entra la luce, come si muovono le persone.</p>
+  <div id="places"></div>
+ </div>
+</section>
+
+<section class="band" id="shopping" aria-labelledby="st">
+ <div class="wrap">
+  <h2 class="big" id="st" data-t="st">Dove comprare<br>New York</h2>
+  <hr class="rule">
+  <div class="sg2">
+   <figure><img src="img/soho.jpg" alt="Broadway a SoHo in una giornata grigia, con i palazzi in ghisa e l'insegna Uniqlo"><figcaption>Broadway, SoHo</figcaption></figure>
+   <div>
+    <p class="lede" data-t="sl">Niente souvenir da Times Square: i posti dove anche i newyorkesi comprano qualcosa che parla della loro città.</p>
+    <div class="shops" id="shops"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band story" id="racconti" aria-labelledby="rt">
+ <div class="wrap sg">
+  <figure class="sf"><img src="img/storie.jpg" alt="Una lettera scritta a mano appesa con una molletta tra le lucine, in una vetrina di New York"><figcaption data-t="rc">Storie appese in un negozio di New York</figcaption></figure>
+  <div>
+   <h2 class="big" id="rt" data-t="rt">Racconti</h2>
+   <p class="q">Some cities fade at night.<span>New York lights up.</span></p>
+   <p data-t="r1">C'è un momento, subito dopo il tramonto, in cui la città trattiene il respiro e poi si accende. Una finestra, poi mille. Il ponte, la giostra, le torri. Potrei guardarlo ogni sera e non abituarmi mai.</p>
+   <p data-t="r2">Ogni foto che pubblico su Instagram nasce così: un'emozione, una frase, una luce.</p>
+   <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener" data-t="rb">Seguimi su Instagram</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="mega" aria-hidden="true" data-t="mega">NYC, da casa</div>
+ <div class="fl">
+  <span data-t="fd">I link aprono YouTube. Non affiliato ai creator.</span>
+  <span data-t="fnav"><a href="#guarda">Guarda</a> · <a href="#film">Film</a> · <a href="#musica">Musica</a> · <a href="#architettura">Architettura</a> · <a href="#shopping">Shopping</a> · <a href="#racconti">Racconti</a></span>
+ </div>
+</footer>
+
+<script>
+{
+const EN={"logo": "NYC, from home", "n_chi-sono": "About", "n_guarda": "Watch", "n_film": "Films", "n_musica": "Music", "n_architettura": "Architecture", "n_shopping": "Shopping", "n_racconti": "Stories", "h1": "<span>New York,<\/span><span class=\"in\">lived<\/span><span class=\"it\">from home.<\/span>", "hp": "Not a guide, not a map. A way to feel the city, wherever you are.", "hb": "Find your mood", "hf1": "Scroll to come in", "hf2": "Brooklyn Bridge Park, at sunset", "pt": "The project", "ps": "You don't visit New York, you feel it. Here I tell it the way I live it: <b>from the lights switching on at sunset to the videos, films and sounds<\/b> that take you inside the city even when you're far away.", "ct": "About me", "cs": "I'm Italian, from Como. I have a passion that never fades <b>for New York and for America<\/b>: its cities, its endless roads, its huge landscapes.", "cq": "From Como to Manhattan, always looking up.", "c1": "I look at cities through the eyes of someone who loves design, architecture and engineering. I wonder how a skyscraper stands up, why a facade moves you, how a square changes when the sunset light arrives.", "c2": "That's the eye I bring here: New York told through its details, for those who live it from afar and for those who will go one day.", "tags": "<span>Design<\/span><span>Architecture<\/span><span>Engineering<\/span><span>American landscapes<\/span>", "gt": "Watch", "gl": "Pick your creators and the mood of the day: I'll tell you what to watch to feel like you're in New York.", "gc": "Creators <span>· pick one or more<\/span>", "gm": "What kind of day do you want to live?", "ft": "Christmas in New York", "fl": "A blanket, hot chocolate and one of these films. For each one, the places you'll find if you ever go for real.", "sc0": "Manhattan <span>· a tree in the window<\/span>", "sc1": "Rockefeller Center <span>· in Home Alone 2 and Elf<\/span>", "sc2": "New York Public Library <span>· Astor Hall at Christmas<\/span>", "sc3": "Wall Street <span>· the Stock Exchange dressed up<\/span>", "sw": "Swipe the photos sideways →", "nyh": "New York on the big screen", "nyl": "Not just Christmas: the films that made New York a dream, from fashion offices to museums that wake up at night and a heist at the Met Gala.", "fn": "Where to stream them is for Italy, checked in November 2026: catalogues change often.", "mt": "Music", "ml": "Headphones on, big light off. These sets take you to a Manhattan rooftop.", "mp": "<small>Featured<\/small><b>The R&amp;B set for a slow night, lights down low<\/b>", "t1": "<h3>Cosmic Gate · New York City Sunset Set<\/h3><p>A sunset live set with the skyline behind: melodic trance while the city lights up.<\/p><small>Listen on YouTube<\/small>", "t2": "<h3>Another set to listen to<\/h3><p>Picked by me to stay in the mood of a New York night.<\/p><small>Listen on YouTube<\/small>", "t3": "<h3>More DJ sets in New York<\/h3><p>Rooftops, Brooklyn, vinyl: a ready-made search to keep going.<\/p><small>Search on YouTube<\/small>", "at": "Architecture", "al": "Three places where New York is also a design lesson: how space is built, how light comes in, how people move.", "st": "Where to shop<br>New York", "sl": "No Times Square souvenirs: the places where New Yorkers buy things that speak about their city.", "rc": "Stories hung in a New York shop", "rt": "Stories", "r1": "There's a moment, right after sunset, when the city holds its breath and then lights up. One window, then a thousand. The bridge, the carousel, the towers. I could watch it every night and never get used to it.", "r2": "Every photo I post on Instagram is born like this: a feeling, a sentence, a light.", "rb": "Follow me on Instagram", "mega": "NYC, from home", "fd": "Links open YouTube. Not affiliated with the creators.", "fnav": "<a href=\"#guarda\">Watch<\/a> · <a href=\"#film\">Films<\/a> · <a href=\"#musica\">Music<\/a> · <a href=\"#architettura\">Architecture<\/a> · <a href=\"#shopping\">Shopping<\/a> · <a href=\"#racconti\">Stories<\/a>"};
+let L="en";
+try{const q=new URLSearchParams(location.search).get("lang");const sv=localStorage.getItem("nyc-lang");L=(q==="it"||q==="en")?q:(sv==="it"||sv==="en")?sv:"en"}catch(e){}
+const tr=(it,en)=>L==="en"?en:it;
+const CH=[
+ {n:"Brigette & Danielle",h:"brigetteanddanielle",b:"Sorelle gemelle di New York, creator di moda note per outfit fuori dagli schemi.",be:"New York twin sisters, fashion creators known for out-of-the-box outfits."},
+ {n:"New York Please",h:"newyorkplease",b:"Canale di vlog sulla vita in città.",be:"A vlog channel about life in the city."},
+ {n:"Cierra Miller",h:"cierramillerr",b:"Creator che racconta la vita di tutti i giorni nei suoi vlog.",be:"A creator sharing everyday life in her vlogs."},
+ {n:"Christine Lee",h:"christineleeee",b:"Creator che racconta la vita di tutti i giorni nei suoi vlog.",be:"A creator sharing everyday life in her vlogs."}
+];
+const MO=[
+ {n:"Mattina",ne:"Morning",c:"#d9a54a",f:"Mattina a New York",fe:"Morning in New York",k:["morning routine","morning","coffee"]},
+ {n:"Cibo",ne:"Food",c:"#a65a43",f:"Giro di cibo",fe:"Food tour",k:["food","eating","restaurant","brunch"]},
+ {n:"Serata fuori",ne:"Night out",c:"#6e4a5e",f:"Notte in città",fe:"Night in the city",k:["night out","dinner","friends"]},
+ {n:"Giorno di pioggia",ne:"Rainy day",c:"#3e5a73",f:"Giornata in casa",fe:"Cozy day in",k:["cozy","rainy day","at home"]},
+ {n:"Settimana di lavoro",ne:"Work week",c:"#4a5060",f:"Una giornata tipo",fe:"A day in the life",k:["day in my life","work","9 to 5"]},
+ {n:"Weekend",ne:"Weekend",c:"#6f8467",f:"Weekend in giro",fe:"Weekend out",k:["weekend","things to do","day out"]},
+ {n:"DJ set",ne:"DJ set",c:"#2b2d42",dj:1,f:"Musica per sentirti a New York",fe:"Music to feel like you're in New York",k:["NYC DJ set rnb","New York rooftop DJ set","Brooklyn DJ set vinyl","NYC DJ set house"]}
+];
+const FEAT="https://youtu.be/dHU8B76kR_s";
+/* [titolo IT, titolo originale, anno, perché IT, luoghi IT, dove IT, perché EN, luoghi EN] */
+const F=[
+ ["Mamma, ho riperso l'aereo: mi sono smarrito a New York","Home Alone 2: Lost in New York",1992,"Kevin da solo a Manhattan con la carta di credito di papà: il sogno di ogni bambino a Natale.","Plaza Hotel, albero del Rockefeller Center, Central Park","Disney+|TimVision","Kevin alone in Manhattan with his dad's credit card: every kid's Christmas dream.","Plaza Hotel, the Rockefeller Center tree, Central Park"],
+ ["C'è posta per te","You've Got Mail",1998,"Una libreria di quartiere, due sconosciuti che si scrivono e l'Upper West Side che passa dall'autunno al Natale.","Upper West Side, Café Lalo, Zabar's, Riverside Park","Sky / NOW|Noleggio: Prime Video, Apple TV","A neighbourhood bookshop, two strangers writing to each other and the Upper West Side going from autumn to Christmas.","Upper West Side, Café Lalo, Zabar's, Riverside Park"],
+ ["Serendipity: quando l'amore è magia","Serendipity",2001,"Due sconosciuti si incontrano facendo gli ultimi regali e lasciano decidere al destino.","Bloomingdale's, Serendipity 3, pista di Wollman a Central Park","Prime Video|TimVision|NOW","Two strangers meet while doing last-minute Christmas shopping and let fate decide.","Bloomingdale's, Serendipity 3, Wollman Rink in Central Park"],
+ ["Elf","Elf",2003,"Un elfo cresciuto al Polo Nord arriva a New York a cercare il padre. Puro spirito natalizio.","Empire State Building, Central Park, Rockefeller Center","Netflix","An elf raised at the North Pole comes to New York to find his dad. Pure Christmas spirit.","Empire State Building, Central Park, Rockefeller Center"],
+ ["Il miracolo della 34ª strada","Miracle on 34th Street",1947,"Il Babbo Natale di Macy's giura di essere quello vero. Il classico da cui tutto è partito (c'è anche il remake del 1994).","Macy's di Herald Square, parata del Ringraziamento","Disney+","Macy's Santa swears he's the real one. The classic where it all began (there's a 1994 remake too).","Macy's Herald Square, the Thanksgiving Parade"],
+ ["S.O.S. fantasmi","Scrooged",1988,"Bill Murray è un cinico boss della TV che la vigilia riceve la visita di tre fantasmi.","Uffici e strade di Manhattan","Noleggio: Prime Video, Apple TV, TimVision","Bill Murray is a cynical TV boss visited by three ghosts on Christmas Eve.","Manhattan offices and streets"],
+ ["Harry, ti presento Sally...","When Harry Met Sally...",1989,"L'amicizia che diventa amore, tra alberi di Natale trascinati per strada e una festa di Capodanno.","Washington Square, Katz's Delicatessen, Central Park","MGM+ (canale Prime Video)|Noleggio: Apple TV","Friendship turning into love, with Christmas trees dragged down the street and a New Year's Eve party.","Washington Square, Katz's Delicatessen, Central Park"],
+ ["Carol","Carol",2015,"Anni '50: un incontro al reparto giocattoli di un grande magazzino sotto Natale cambia due vite.","Manhattan anni '50, grandi magazzini","Noleggio: Apple TV","The 1950s: a meeting in a department store's toy section at Christmas changes two lives.","1950s Manhattan, department stores"],
+ ["L'appartamento","The Apartment",1960,"Feste in ufficio, solitudine e un Capodanno che non ti aspetti. Malinconico e bellissimo.","Upper West Side, uffici di Midtown","MUBI|TimVision","Office parties, loneliness and a New Year's Eve you don't see coming. Bittersweet and beautiful.","Upper West Side, Midtown offices"],
+ ["Capodanno a New York","New Year's Eve",2011,"Tante storie intrecciate nell'ultimo giorno dell'anno, fino al conto alla rovescia.","Times Square e la discesa della sfera","Noleggio: Prime Video, Rakuten, Chili","Many stories woven together on the last day of the year, all the way to the countdown.","Times Square and the ball drop"],
+ ["Dash & Lily","Dash & Lily · serie Netflix",2020,"Un taccuino rosso nascosto in libreria e una caccia al tesoro tra due ragazzi durante le feste.","Strand Bookstore, Union Square, East Village","Netflix","A red notebook hidden in a bookshop and a treasure hunt between two teens over the holidays.","Strand Bookstore, Union Square, East Village"]
+];
+const NF=[
+ ["Colazione da Tiffany","Breakfast at Tiffany's",1961,"Audrey Hepburn in tubino nero, un cornetto davanti alla vetrina all'alba: l'immagine più elegante di New York.","Tiffany & Co. sulla Fifth Avenue, Upper East Side","Paramount+|Prime Video","Audrey Hepburn in a little black dress, a pastry in front of the window at dawn: New York's most elegant image.","Tiffany & Co. on Fifth Avenue, Upper East Side"],
+ ["Ghostbusters - Acchiappafantasmi","Ghostbusters",1984,"Tre scienziati squattrinati aprono un'agenzia per catturare fantasmi e salvano Manhattan.","La caserma dei pompieri di Tribeca, New York Public Library, Central Park West","Noleggio: Apple TV, Prime Video, Rakuten","Three broke scientists open a ghost-catching business and save Manhattan.","The Tribeca firehouse, New York Public Library, Central Park West"],
+ ["Big","Big",1988,"Un bambino si sveglia nel corpo di un adulto e finisce a lavorare in un'azienda di giocattoli.","Il pianoforte gigante di FAO Schwarz, Fifth Avenue","Disney+","A boy wakes up in a grown-up's body and ends up working at a toy company.","The giant piano at FAO Schwarz, Fifth Avenue"],
+ ["Una donna in carriera","Working Girl",1988,"Una segretaria di Staten Island si prende la scena a Wall Street. Gli anni '80 in tailleur e scarpe da ginnastica.","Il traghetto di Staten Island, Lower Manhattan","Disney+|Prime Video","A Staten Island secretary steals the show on Wall Street. The '80s in power suits and sneakers.","The Staten Island Ferry, Lower Manhattan"],
+ ["Una notte al museo","Night at the Museum",2006,"Di notte, al museo di storia naturale, scheletri e statue si risvegliano.","American Museum of Natural History, Central Park West","Netflix|Disney+|Sky / NOW","At night, in the natural history museum, skeletons and statues come to life.","American Museum of Natural History, Central Park West"],
+ ["Il diavolo veste Prada","The Devil Wears Prada",2006,"Una neolaureata finisce a fare l'assistente della direttrice più temuta della moda.","Midtown, Fifth Avenue","Disney+|Sky / NOW|Mediaset Infinity","A new graduate becomes the assistant of fashion's most feared editor.","Midtown, Fifth Avenue"],
+ ["Come d'incanto","Enchanted",2007,"Una principessa delle fiabe precipita nella New York vera, e la città diventa un musical.","Times Square, Central Park","Disney+","A fairy-tale princess falls into the real New York, and the city becomes a musical.","Times Square, Central Park"],
+ ["Sex and the City","Sex and the City",2008,"Carrie e le amiche al cinema: amori, scarpe e un matrimonio da sogno in biblioteca.","New York Public Library, Upper East Side","Prime Video|Sky / NOW","Carrie and her friends on the big screen: love, shoes and a dream wedding at the library.","New York Public Library, Upper East Side"],
+ ["I love shopping","Confessions of a Shopaholic",2009,"Una ragazza che non sa resistere a una vetrina finisce a scrivere di finanza.","Le boutique di Manhattan","Disney+","A girl who can't resist a shop window ends up writing about finance.","Manhattan boutiques"],
+ ["Amici di letto","Friends with Benefits",2011,"Due amici provano a non innamorarsi tra New York e Los Angeles.","Times Square, Manhattan","Prime Video","Two friends try not to fall in love, between New York and Los Angeles.","Times Square, Manhattan"],
+ ["Lo stagista inaspettato","The Intern",2015,"Un pensionato di settant'anni entra in una startup di moda a Brooklyn e cambia tutti.","Brooklyn","Sky / NOW","A 70-year-old retiree joins a Brooklyn fashion startup and changes everyone.","Brooklyn"],
+ ["Ocean's 8","Ocean's 8",2018,"Otto donne, tra cui Rihanna, organizzano il colpo del secolo al Met Gala.","Metropolitan Museum of Art, Fifth Avenue","Netflix|Prime Video|Sky / NOW","Eight women, Rihanna among them, plan the heist of the century at the Met Gala.","Metropolitan Museum of Art, Fifth Avenue"]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const SH=[
+ ["New York or Nowhere","Il brand nato dall'amore per la città: felpe, t-shirt, cappellini e tote con la scritta che dà il nome al negozio.","250 Lafayette St, Nolita","The brand born from love for the city: hoodies, tees, caps and totes with the slogan that names the shop.","250 Lafayette St, Nolita"],
+ ["Uniqlo · UTme!","Ti stampi la t-shirt o la tote in pochi minuti: con una tua foto, una scritta o i disegni esclusivi dedicati a New York.","546 Broadway (SoHo) e 660 Fifth Ave · a Bryant Park, 510 Fifth Ave, grafiche ispirate alla New York Public Library e alla metro","Print your own tee or tote in minutes: with your photo, your words or exclusive New York designs.","546 Broadway (SoHo) and 660 Fifth Ave · at Bryant Park, 510 Fifth Ave, designs inspired by the New York Public Library and the subway"],
+ ["Strand Bookstore","La libreria storica: la sua tote di tela è il souvenir preferito di chi ama i libri.","828 Broadway, Union Square","The historic bookshop: its canvas tote is the favourite souvenir of book lovers.","828 Broadway, Union Square"],
+ ["MoMA Design Store","Oggetti di design e regali con un'idea dietro, compreso il cappellino degli Yankees ridisegnato dal museo.","44 W 53rd St, Midtown","Design objects and gifts with an idea behind them, including the Yankees cap redesigned by the museum.","44 W 53rd St, Midtown"],
+ ["New York Transit Museum Store","Tutto a tema metro: mappe, cartelli, gadget con i cerchietti delle linee.","Grand Central Terminal","Everything subway: maps, signs, gadgets with the line bullets.","Grand Central Terminal"],
+ ["Chelsea Market","Un mercato coperto pieno di botteghe: regali da mangiare e piccoli oggetti fatti a New York.","75 Ninth Ave, Chelsea","An indoor market full of small shops: edible gifts and little things made in New York.","75 Ninth Ave, Chelsea"]
+];
+const PL=[
+ {n:"MoMA",m:"Museum of Modern Art · Midtown, 53rd Street",w:"Un museo che si guarda anche da dentro: grandi vetrate, luce calda, e la città che entra nelle sale.",we:"A museum you also look at from the inside: huge windows, warm light, and the city coming into the galleries.",
+  d:[["Il progetto","L'edificio attuale nasce dall'ampliamento di Yoshio Taniguchi (2004), rinnovato nel 2019 da Diller Scofidio + Renfro con Gensler.","The design","Today's building comes from Yoshio Taniguchi's expansion (2004), renewed in 2019 by Diller Scofidio + Renfro with Gensler."],["Da notare","Le pareti di vetro a tutta altezza che incorniciano i palazzi di Midtown come se fossero opere esposte.","Look for","The full-height glass walls framing Midtown's buildings as if they were artworks on display."],["Dove","11 W 53rd St","Where","11 W 53rd St"]],
+  f:[["moma-sala","La luce del pomeriggio sulle panche, con Midtown dietro il vetro","Afternoon light on the benches, with Midtown behind the glass"],["moma-facciata","La scritta MoMA in verticale sulla facciata","The vertical MoMA lettering on the facade"]]},
+ {n:"Guggenheim",m:"Solomon R. Guggenheim Museum · Upper East Side",w:"Una spirale bianca che sale verso il cielo: lo visiti camminando in salita, senza accorgerti dei piani.",we:"A white spiral rising to the sky: you visit it walking uphill, without noticing the floors.",
+  d:[["Il progetto","Frank Lloyd Wright, inaugurato nel 1959. Dal 2019 fa parte del Patrimonio UNESCO insieme ad altre sue opere.","The design","Frank Lloyd Wright, opened in 1959. Since 2019 it's a UNESCO World Heritage Site along with other works of his."],["Da notare","La rampa continua attorno alla rotonda e il lucernario in cima, che porta la luce fino al piano terra.","Look for","The continuous ramp around the rotunda and the skylight on top, bringing light all the way down."],["Dove","1071 Fifth Ave, di fronte a Central Park","Where","1071 Fifth Ave, across from Central Park"]],
+  f:[["gugg-alto","La rotonda vista dall'alto","The rotunda from above"],["gugg-cupola","La spirale e il lucernario","The spiral and the skylight"],["gugg-esterno","Le fasce bianche della facciata contro il cielo","The white bands of the facade against the sky"]]},
+ {n:"Lincoln Center",m:"Upper West Side · teatri, opera, danza",me:"Upper West Side · theatre, opera, dance",w:"Una piazza di travertino tra teatri e grattacieli: al tramonto le facciate si accendono d'oro.",we:"A travertine plaza between theatres and skyscrapers: at sunset the facades glow gold.",
+  d:[["Il progetto","Il complesso nasce negli anni '60; il Metropolitan Opera House con i suoi cinque archi è di Wallace K. Harrison (1966).","The design","The complex was born in the 1960s; the Metropolitan Opera House with its five arches is by Wallace K. Harrison (1966)."],["Da notare","La vasca con la scultura di Henry Moore e il prato inclinato su cui puoi sederti, sopra un ristorante.","Look for","The reflecting pool with Henry Moore's sculpture and the sloping lawn you can sit on, on top of a restaurant."],["Dove","Tra Columbus Ave e Amsterdam Ave, 62nd–65th St","Where","Between Columbus Ave and Amsterdam Ave, 62nd–65th St"]],
+  f:[["lc-met","Il Metropolitan Opera House e i suoi archi","The Metropolitan Opera House and its arches"],["lc-met-sera","Il Met acceso, la sera","The Met lit up at night"],["lc-vasca","La vasca e i grattacieli di Billionaires' Row","The pool and the towers of Billionaires' Row"],["lc-moore","Henry Moore riflesso nell'acqua","Henry Moore reflected in the water"],["lc-alberi","Tra gli alberi, il prato inclinato","Through the trees, the sloping lawn"],["lc-piazza","La piazza al tramonto","The plaza at sunset"]]}
+];
+{let h="",r=7;for(let i=0;i<34;i++){r=r*16807%2147483647;h+=`<i style="height:${18+r%82}%"></i>`}$("eq").innerHTML=h}
+
+function drawData(){
+ $("shops").innerHTML=SH.map(x=>`<article class="shop"><h3>${esc(x[0])}</h3><p class="why">${esc(tr(x[1],x[3]))}</p><p class="where"><b>${tr("Dove","Where")}</b>${esc(tr(x[2],x[4]))}</p></article>`).join("");
+ $("places").innerHTML=PL.map(x=>`<article class="place"><div><h3>${esc(x.n)}</h3><p class="meta">${esc(tr(x.m,x.me||x.m))}</p><p class="why">${esc(tr(x.w,x.we))}</p><ul>${x.d.map(d=>`<li><b>${esc(tr(d[0],d[2]))}</b>${esc(tr(d[1],d[3]))}</li>`).join("")}</ul></div><div><div class="roll">${x.f.map(f=>`<figure><img src="img/${f[0]}.jpg" alt="${esc(tr(f[1],f[2]))}"><figcaption>${esc(tr(f[1],f[2]))}</figcaption></figure>`).join("")}</div>${x.f.length>2?`<p class="hint">${tr("Scorri le foto di lato →","Swipe the photos sideways →")}</p>`:''}</div></article>`).join("");
+ $("cells").innerHTML=[
+  [MO.length,tr("Mood per scegliere cosa guardare oggi","Moods to choose what to watch today"),"#guarda"],
+  [CH.length,tr("Creator newyorkesi da seguire","New York creators to follow"),"#guarda"],
+  [F.length+NF.length,tr("Film e serie ambientati a New York","Films and series set in New York"),"#film"]
+ ].map(c=>`<a class="cell" href="${c[2]}"><small>${c[1]}</small><span class="k"><b>${c[0]}</b><span aria-hidden="true">+</span></span></a>`).join("")
+  +`<a class="cell esp" href="#racconti"><small>${tr("Le foto, le frasi e le emozioni che pubblico ogni settimana.","The photos, words and feelings I share every week.")}</small><span>${tr("Leggi i racconti","Read the stories")}</span></a>`;
+ const onTr=x=>L==="en"?x.replace("Noleggio:","Rent:").replace("(canale Prime Video)","(Prime Video channel)"):x;
+ const fcard=f=>{const t=L==="en"?f[1].replace(" · serie Netflix",""):f[0];const sub=L==="en"?(f[1].includes("serie Netflix")?"Netflix series · ":"")+f[2]:f[1]+" · "+f[2];
+  return `<article class="film"><span class="n" aria-hidden="true"></span><div><h3>${esc(t)}</h3><small>${esc(sub)}</small><p class="why">${esc(tr(f[3],f[6]))}</p><p class="where">${esc(tr(f[4],f[7]))}</p><p class="on"><b>${tr("Dove vederlo","Where to watch")}</b>${f[5].split("|").map(x=>`<span>${esc(onTr(x))}</span>`).join("")}</p><a href="${yt(f[1].replace(" · serie Netflix","")+" "+f[2]+" trailer")}" target="_blank" rel="noopener">${tr("Guarda il trailer","Watch the trailer")}</a></div></article>`};
+ const eras=Ls=>{const by=(a,b)=>a[2]-b[2],v=Ls.filter(f=>f[2]<2000).sort(by),m=Ls.filter(f=>f[2]>=2000).sort(by);return `<div class="era"><h3>Vintage</h3><span>${tr("dagli anni '40 agli anni '90 · scorri →","from the '40s to the '90s · swipe →")}</span></div><div class="films">${v.map(fcard).join("")}</div><div class="mod"><div class="era"><h3>${tr("Moderni","Modern")}</h3><span>${tr("dal 2000 a oggi · scorri →","from 2000 to today · swipe →")}</span></div><div class="films">${m.map(fcard).join("")}</div></div>`};
+ $("xmas").innerHTML=eras(F);
+ $("nyfilms").innerHTML=eras(NF);
+}
+
+const selC=new Set([1]);const st={m:0};
+function drawOpts(){
+ $("chs").innerHTML=CH.map((c,i)=>`<button class="o" type="button" data-c="${i}" aria-pressed="${selC.has(i)}" title="${esc(tr(c.b,c.be))}">${esc(c.n)}</button>`).join("");
+ $("moods").innerHTML=MO.map((m,i)=>`<button class="o" type="button" data-m="${i}" aria-pressed="${st.m===i}"><i style="background:${m.c}"></i>${esc(tr(m.n,m.ne))}</button>`).join("");
+ const m=MO[st.m];$("chs").classList.toggle("off",!!m.dj);
+ const ok=m.dj||selC.size>0;
+ $("msg").textContent=m.dj?tr("Il DJ set non dipende dai creator.","The DJ set doesn't depend on the creators."):ok?tr("Il consiglio cambia da solo appena scegli un creator o un mood.","The suggestion changes as soon as you pick a creator or a mood."):tr("Scegli almeno un creator.","Pick at least one creator.");
+}
+$("chs").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const i=+b.dataset.c;if(selC.has(i)){selC.delete(i)}else{selC.add(i);st.last=i}drawOpts();run()};
+$("moods").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;st.m=+b.dataset.m;drawOpts();run()};
+function run(){
+ const m=MO[st.m];let url,chan,name,who,line;
+ if(!m.dj&&!selC.size){$("res").className="res empty";$("res").innerHTML=`<p class="who">${tr("Nessun creator scelto","No creator picked")}</p><h3>${tr("Tocca almeno un creator a sinistra e il consiglio apparirà qui.","Tap at least one creator and your suggestion will appear here.")}</h3>`;return}
+ const fm=tr(m.f,m.fe);
+ if(m.dj){
+  name="DJ set";who=tr("Set di DJ ambientati a New York, dal R&B all'house.","DJ sets set in New York, from R&B to house.");chan=yt("NYC DJ set");
+  if(Math.random()<.4){url=FEAT;line=tr("Il set R&B scelto da me. Serata lenta, luci basse.","The R&B set I picked. Slow night, lights down low.")}
+  else{const k=R(m.k);url=yt(k);line=fm+tr(": cerca “"+k+"”.",": search “"+k+"”.")}
+ }else{
+  const pick=selC.has(st.last)?st.last:R([...selC]);st.last=null;const c=CH[pick],k=R(m.k);name=c.n;who=tr(c.b,c.be);chan="https://www.youtube.com/@"+c.h;
+  url=chan+"/search?query="+encodeURIComponent(k);line=fm+tr(": cerca “"+k+"” su "+c.n+".",": search “"+k+"” on "+c.n+".");
+ }
+ $("res").className="res";
+ $("res").innerHTML=`<p class="who"><i class="md" style="background:${m.c}"></i>${esc(name)} · ${esc(tr(m.n,m.ne))}</p><h3>${esc(line)}</h3><p>${esc(who)}</p><div class="row"><a class="btn" href="${url}" target="_blank" rel="noopener">${tr("Guarda su YouTube","Watch on YouTube")}</a><a class="btn" href="${chan}" target="_blank" rel="noopener">${m.dj?tr("Altri DJ set","More DJ sets"):tr("Vai al canale","Go to channel")}</a><button class="btn" type="button" id="again">${tr("Un altro","Another one")}</button></div>`;
+ $("again").onclick=run;
+}
+function setLang(l){
+ L=l;document.documentElement.lang=l;document.title=tr("NYC, da casa","NYC, from home");
+ document.querySelectorAll("[data-t]").forEach(el=>{if(el.dataset.it===undefined)el.dataset.it=el.innerHTML;const k=el.dataset.t;el.innerHTML=(l==="en"&&EN[k]!==undefined)?EN[k]:el.dataset.it});
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ drawData();drawOpts();run();
+ try{localStorage.setItem("nyc-lang",l)}catch(e){}
+}
+document.querySelector(".lang").onclick=e=>{const b=e.target.closest("[data-l]");if(b&&b.dataset.l!==L)setLang(b.dataset.l)};
+setLang(L);
+}
+</script>
+</body>
+</html>
