@@ -231,8 +231,6 @@ nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
 .nsrc{font-size:.78rem;color:#d8cbc1;padding-top:14px;padding-bottom:22px;margin:0;border-top:1px solid #57443a}
 @media (max-width:600px){.heads a{grid-template-columns:minmax(0,1fr)}.heads .ar{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}}
 /* scorrimento: colore per sezione, comparse, barra */
-body{transition:background-color .9s ease}
-main>.band:not(.story){background:transparent}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 .js h2.big.rv{transform:translateY(40px)}
@@ -246,7 +244,7 @@ main>.band:not(.story){background:transparent}
 .now .sec span{display:block;transition:transform .5s ease,opacity .5s ease}
 .now .sec span.out{transform:translateY(-100%);opacity:0}
 .now .bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--oro)}
-@media (prefers-reduced-motion:reduce){.js .rv,.js h2.big.rv,.js hr.rule.rv{opacity:1;transform:none;transition:none}body,.now{transition:none}}
+@media (prefers-reduced-motion:reduce){.js .rv,.js h2.big.rv,.js hr.rule.rv{opacity:1;transform:none;transition:none}.now{transition:none}}
 /* racconti */
 .story{background:var(--esp);color:var(--pap)}
 .sg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -297,7 +295,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
 </header>
 
 <main>
-<section class="band" aria-labelledby="pt" data-bg="#efe9e3">
+<section class="band" aria-labelledby="pt">
  <div class="wrap">
   <h2 class="big" id="pt" data-t="pt">Il progetto</h2>
   <hr class="rule">
@@ -312,7 +310,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band" id="chi-sono" aria-labelledby="ct" data-bg="#f7f1ea">
+<section class="band" id="chi-sono" aria-labelledby="ct">
  <div class="wrap">
   <h2 class="big" id="ct" data-t="ct">Chi sono</h2>
   <hr class="rule">
@@ -328,7 +326,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band watch" id="guarda" aria-labelledby="gt" data-bg="#f3e5c8">
+<section class="band watch" id="guarda" aria-labelledby="gt">
  <div class="wrap">
   <h2 class="big" id="gt" data-t="gt">Guarda</h2>
   <hr class="rule">
@@ -346,7 +344,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band" id="film" aria-labelledby="ft" data-bg="#f0ddd2">
+<section class="band" id="film" aria-labelledby="ft">
  <div class="wrap">
   <div class="fh">
    <h2 class="big mid" id="ft" data-t="ft">Natale a New York</h2>
@@ -371,7 +369,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band music" id="musica" aria-labelledby="mt" data-bg="#e8dde4">
+<section class="band music" id="musica" aria-labelledby="mt">
  <div class="wrap">
   <h2 class="big" id="mt" data-t="mt">Musica</h2>
   <hr class="rule">
@@ -394,7 +392,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
 </section>
 
 
-<section class="band arch" id="architettura" aria-labelledby="at" data-bg="#dfe6ec">
+<section class="band arch" id="architettura" aria-labelledby="at">
  <div class="wrap">
   <h2 class="big" id="at" data-t="at">Architettura</h2>
   <p class="lede" data-t="al">Tre luoghi dove New York è anche una lezione di progetto: come si costruisce lo spazio, come entra la luce, come si muovono le persone.</p>
@@ -402,7 +400,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band news" id="news" aria-labelledby="nt" data-bg="#ebe7e0">
+<section class="band news" id="news" aria-labelledby="nt">
  <div class="wrap">
   <h2 class="big" id="nt">News</h2>
   <hr class="rule">
@@ -427,7 +425,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
-<section class="band" id="shopping" aria-labelledby="st" data-bg="#e2e8dc">
+<section class="band" id="shopping" aria-labelledby="st">
  <div class="wrap">
   <h2 class="big" id="st" data-t="st">Dove comprare<br>New York</h2>
   <hr class="rule">
@@ -440,7 +438,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
   </div>
  </div>
 </section>
-<section class="band story" id="racconti" aria-labelledby="rt" data-bg="#3b2a22">
+<section class="band story" id="racconti" aria-labelledby="rt">
  <div class="wrap sg">
   <figure class="sf"><img src="img/storie.jpg" alt="Una lettera scritta a mano appesa con una molletta tra le lucine, in una vetrina di New York"><figcaption data-t="rc">Storie appese in un negozio di New York</figcaption></figure>
   <div>
@@ -639,8 +637,8 @@ let cur=null;
 if("IntersectionObserver" in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px",threshold:.08});
  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
- const setSec=sec=>{if(sec===cur)return;cur=sec;const bg=sec.dataset.bg||"#efe9e3";const dark=sec.classList.contains("story");
-  document.body.style.backgroundColor=bg;const n=$("now");n.style.setProperty("--nbg",bg);n.style.setProperty("--nink",dark?"#f7f3ef":"#2a1e19");
+ const setSec=sec=>{if(sec===cur)return;cur=sec;const cs=getComputedStyle(sec).backgroundColor;const bg=(cs&&cs!=="rgba(0, 0, 0, 0)"&&cs!=="transparent")?cs:"#efe9e3";const dark=sec.classList.contains("story");
+ const n=$("now");n.style.setProperty("--nbg",bg);n.style.setProperty("--nink",dark?"#f7f3ef":"#2a1e19");
   const sp=$("nowsec");sp.classList.add("out");setTimeout(()=>{sp.textContent=label(sec);sp.classList.remove("out")},220)};
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setSec(e.target)}),{rootMargin:"-45% 0px -54% 0px"});
  SECS.forEach(sec=>so.observe(sec));
