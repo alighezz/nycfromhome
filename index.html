@@ -183,6 +183,23 @@ nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
 .hint{font-size:.8rem;color:var(--mute);margin:10px 0 0}
 @media (max-width:900px){.me,.place{grid-template-columns:minmax(0,1fr)}.roll figure{flex-basis:72%}}
 
+/* news */
+.news{background:var(--pap)}
+.nh{margin-bottom:22px}
+.nnote{font-size:.85rem;color:var(--mute);margin:0 0 18px}
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink)}
+.paper{display:flex;flex-direction:column;gap:10px;padding:22px 20px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-decoration:none;min-height:230px}
+.paper:nth-child(3n){border-right:0}
+.paper .pn{font-family:"Crimson Text",Georgia,serif;font-weight:400;font-size:clamp(1.7rem,2.6vw,2.15rem);line-height:1;letter-spacing:-.01em;margin:0}
+.paper .pk{font-size:.75rem;text-transform:uppercase;color:var(--mute);margin:0;letter-spacing:.02em}
+.paper .pw{font-family:"Crimson Text",Georgia,serif;font-style:italic;font-size:1.12rem;line-height:1.3;margin:0}
+.paper .pr{font-size:.88rem;margin:0}
+.paper .pr b{display:block;font-size:.72rem;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:2px}
+.paper .pf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.78rem;text-transform:uppercase}
+.paper .pf span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.paper .pf i{font-style:normal;text-decoration:underline;text-underline-offset:4px}
+.paper:hover .pn{color:var(--mat)}
+@media (max-width:900px){.papers{grid-template-columns:minmax(0,1fr)}.paper{border-right:0;min-height:0}}
 /* racconti */
 .story{background:var(--esp);color:var(--pap)}
 .sg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -216,6 +233,7 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
     <a class="l" href="#film" data-t="n_film">Film</a>
     <a class="l" href="#musica" data-t="n_musica">Musica</a>
     <a class="l" href="#architettura" data-t="n_architettura">Architettura</a>
+    <a class="l" href="#news" data-t="n_news">News</a>
     <a class="l" href="#shopping" data-t="n_shopping">Shopping</a>
     <a class="l" href="#racconti" data-t="n_racconti">Racconti</a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><span aria-hidden="true">|</span><button type="button" data-l="it">IT</button></span>
@@ -336,6 +354,17 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  </div>
 </section>
 
+<section class="band news" id="news" aria-labelledby="nt">
+ <div class="wrap">
+  <h2 class="big" id="nt">News</h2>
+  <div class="fh nh">
+   <p class="lede" id="nlede"></p>
+   <p class="nnote" id="nnote"></p>
+  </div>
+  <div class="papers" id="papers"></div>
+ </div>
+</section>
+
 <section class="band" id="shopping" aria-labelledby="st">
  <div class="wrap">
   <h2 class="big" id="st" data-t="st">Dove comprare<br>New York</h2>
@@ -367,13 +396,13 @@ footer .fl a{text-decoration:none;text-transform:uppercase}
  <div class="mega" aria-hidden="true" data-t="mega">NYC, da casa</div>
  <div class="fl">
   <span data-t="fd">I link aprono YouTube. Non affiliato ai creator.</span>
-  <span data-t="fnav"><a href="#guarda">Guarda</a> · <a href="#film">Film</a> · <a href="#musica">Musica</a> · <a href="#architettura">Architettura</a> · <a href="#shopping">Shopping</a> · <a href="#racconti">Racconti</a></span>
+  <span data-t="fnav"><a href="#guarda">Guarda</a> · <a href="#film">Film</a> · <a href="#musica">Musica</a> · <a href="#architettura">Architettura</a> · <a href="#news">News</a> · <a href="#shopping">Shopping</a> · <a href="#racconti">Racconti</a></span>
  </div>
 </footer>
 
 <script>
 {
-const EN={"logo": "NYC, from home", "n_chi-sono": "About", "n_guarda": "Watch", "n_film": "Films", "n_musica": "Music", "n_architettura": "Architecture", "n_shopping": "Shopping", "n_racconti": "Stories", "h1": "<span>New York,<\/span><span class=\"in\">lived<\/span><span class=\"it\">from home.<\/span>", "hp": "Not a guide, not a map. A way to feel the city, wherever you are.", "hb": "Find your mood", "hf1": "Scroll to come in", "hf2": "Brooklyn Bridge Park, at sunset", "pt": "The project", "ps": "You don't visit New York, you feel it. Here I tell it the way I live it: <b>from the lights switching on at sunset to the videos, films and sounds<\/b> that take you inside the city even when you're far away.", "ct": "About me", "cs": "I'm Italian, from Como. I have a passion that never fades <b>for New York and for America<\/b>: its cities, its endless roads, its huge landscapes.", "cq": "From Como to Manhattan, always looking up.", "c1": "I look at cities through the eyes of someone who loves design, architecture and engineering. I wonder how a skyscraper stands up, why a facade moves you, how a square changes when the sunset light arrives.", "c2": "That's the eye I bring here: New York told through its details, for those who live it from afar and for those who will go one day.", "tags": "<span>Design<\/span><span>Architecture<\/span><span>Engineering<\/span><span>American landscapes<\/span>", "gt": "Watch", "gl": "Pick your creators and the mood of the day: I'll tell you what to watch to feel like you're in New York.", "gc": "Creators <span>· pick one or more<\/span>", "gm": "What kind of day do you want to live?", "ft": "Christmas in New York", "fl": "A blanket, hot chocolate and one of these films. For each one, the places you'll find if you ever go for real.", "sc0": "Manhattan <span>· a tree in the window<\/span>", "sc1": "Rockefeller Center <span>· in Home Alone 2 and Elf<\/span>", "sc2": "New York Public Library <span>· Astor Hall at Christmas<\/span>", "sc3": "Wall Street <span>· the Stock Exchange dressed up<\/span>", "sw": "Swipe the photos sideways →", "nyh": "New York on the big screen", "nyl": "Not just Christmas: the films that made New York a dream, from fashion offices to museums that wake up at night and a heist at the Met Gala.", "fn": "Where to stream them is for Italy, checked in November 2026: catalogues change often.", "mt": "Music", "ml": "Headphones on, big light off. These sets take you to a Manhattan rooftop.", "mp": "<small>Featured<\/small><b>The R&amp;B set for a slow night, lights down low<\/b>", "t1": "<h3>Cosmic Gate · New York City Sunset Set<\/h3><p>A sunset live set with the skyline behind: melodic trance while the city lights up.<\/p><small>Listen on YouTube<\/small>", "t2": "<h3>Another set to listen to<\/h3><p>Picked by me to stay in the mood of a New York night.<\/p><small>Listen on YouTube<\/small>", "t3": "<h3>More DJ sets in New York<\/h3><p>Rooftops, Brooklyn, vinyl: a ready-made search to keep going.<\/p><small>Search on YouTube<\/small>", "at": "Architecture", "al": "Three places where New York is also a design lesson: how space is built, how light comes in, how people move.", "st": "Where to shop<br>New York", "sl": "No Times Square souvenirs: the places where New Yorkers buy things that speak about their city.", "rc": "Stories hung in a New York shop", "rt": "Stories", "r1": "There's a moment, right after sunset, when the city holds its breath and then lights up. One window, then a thousand. The bridge, the carousel, the towers. I could watch it every night and never get used to it.", "r2": "Every photo I post on Instagram is born like this: a feeling, a sentence, a light.", "rb": "Follow me on Instagram", "mega": "NYC, from home", "fd": "Links open YouTube. Not affiliated with the creators.", "fnav": "<a href=\"#guarda\">Watch<\/a> · <a href=\"#film\">Films<\/a> · <a href=\"#musica\">Music<\/a> · <a href=\"#architettura\">Architecture<\/a> · <a href=\"#shopping\">Shopping<\/a> · <a href=\"#racconti\">Stories<\/a>"};
+const EN={"logo": "NYC, from home", "n_chi-sono": "About", "n_guarda": "Watch", "n_film": "Films", "n_musica": "Music", "n_architettura": "Architecture", "n_news": "News", "n_shopping": "Shopping", "n_racconti": "Stories", "h1": "<span>New York,<\/span><span class=\"in\">lived<\/span><span class=\"it\">from home.<\/span>", "hp": "Not a guide, not a map. A way to feel the city, wherever you are.", "hb": "Find your mood", "hf1": "Scroll to come in", "hf2": "Brooklyn Bridge Park, at sunset", "pt": "The project", "ps": "You don't visit New York, you feel it. Here I tell it the way I live it: <b>from the lights switching on at sunset to the videos, films and sounds<\/b> that take you inside the city even when you're far away.", "ct": "About me", "cs": "I'm Italian, from Como. I have a passion that never fades <b>for New York and for America<\/b>: its cities, its endless roads, its huge landscapes.", "cq": "From Como to Manhattan, always looking up.", "c1": "I look at cities through the eyes of someone who loves design, architecture and engineering. I wonder how a skyscraper stands up, why a facade moves you, how a square changes when the sunset light arrives.", "c2": "That's the eye I bring here: New York told through its details, for those who live it from afar and for those who will go one day.", "tags": "<span>Design<\/span><span>Architecture<\/span><span>Engineering<\/span><span>American landscapes<\/span>", "gt": "Watch", "gl": "Pick your creators and the mood of the day: I'll tell you what to watch to feel like you're in New York.", "gc": "Creators <span>· pick one or more<\/span>", "gm": "What kind of day do you want to live?", "ft": "Christmas in New York", "fl": "A blanket, hot chocolate and one of these films. For each one, the places you'll find if you ever go for real.", "sc0": "Manhattan <span>· a tree in the window<\/span>", "sc1": "Rockefeller Center <span>· in Home Alone 2 and Elf<\/span>", "sc2": "New York Public Library <span>· Astor Hall at Christmas<\/span>", "sc3": "Wall Street <span>· the Stock Exchange dressed up<\/span>", "sw": "Swipe the photos sideways →", "nyh": "New York on the big screen", "nyl": "Not just Christmas: the films that made New York a dream, from fashion offices to museums that wake up at night and a heist at the Met Gala.", "fn": "Where to stream them is for Italy, checked in November 2026: catalogues change often.", "mt": "Music", "ml": "Headphones on, big light off. These sets take you to a Manhattan rooftop.", "mp": "<small>Featured<\/small><b>The R&amp;B set for a slow night, lights down low<\/b>", "t1": "<h3>Cosmic Gate · New York City Sunset Set<\/h3><p>A sunset live set with the skyline behind: melodic trance while the city lights up.<\/p><small>Listen on YouTube<\/small>", "t2": "<h3>Another set to listen to<\/h3><p>Picked by me to stay in the mood of a New York night.<\/p><small>Listen on YouTube<\/small>", "t3": "<h3>More DJ sets in New York<\/h3><p>Rooftops, Brooklyn, vinyl: a ready-made search to keep going.<\/p><small>Search on YouTube<\/small>", "at": "Architecture", "al": "Three places where New York is also a design lesson: how space is built, how light comes in, how people move.", "st": "Where to shop<br>New York", "sl": "No Times Square souvenirs: the places where New Yorkers buy things that speak about their city.", "rc": "Stories hung in a New York shop", "rt": "Stories", "r1": "There's a moment, right after sunset, when the city holds its breath and then lights up. One window, then a thousand. The bridge, the carousel, the towers. I could watch it every night and never get used to it.", "r2": "Every photo I post on Instagram is born like this: a feeling, a sentence, a light.", "rb": "Follow me on Instagram", "mega": "NYC, from home", "fd": "Links open YouTube. Not affiliated with the creators.", "fnav": "<a href=\"#guarda\">Watch<\/a> · <a href=\"#film\">Films<\/a> · <a href=\"#musica\">Music<\/a> · <a href=\"#architettura\">Architecture<\/a> · <a href=\"#news\">News<\/a> · <a href=\"#shopping\">Shopping<\/a> · <a href=\"#racconti\">Stories<\/a>"};
 let L="en";
 try{const q=new URLSearchParams(location.search).get("lang");const sv=localStorage.getItem("nyc-lang");L=(q==="it"||q==="en")?q:(sv==="it"||sv==="en")?sv:"en"}catch(e){}
 const tr=(it,en)=>L==="en"?en:it;
@@ -446,7 +475,19 @@ const PL=[
 ];
 {let h="",r=7;for(let i=0;i<34;i++){r=r*16807%2147483647;h+=`<i style="height:${18+r%82}%"></i>`}$("eq").innerHTML=h}
 
+const NW=[
+ {n:"The New York Times",u:"https://www.nytimes.com/section/nyregion",k:"Quotidiano · dal 1851",ke:"Daily · since 1851",w:"Il giornale della città, e del mondo. La sezione New York racconta quartieri, politica locale e storie di tutti i giorni.",we:"The city's paper, and the world's. Its New York section covers neighbourhoods, local politics and everyday stories.",r:"La sezione New York e l'edizione della domenica",re:"The New York section and the Sunday edition",f:0},
+ {n:"The New Yorker",u:"https://www.newyorker.com/",k:"Settimanale · dal 1925",ke:"Weekly · since 1925",w:"Reportage lunghi, racconti, vignette e copertine illustrate che sono piccole opere d'arte.",we:"Long reads, short fiction, cartoons and illustrated covers that are small works of art.",r:"Goings On: cosa vedere in città questa settimana",re:"Goings On: what to see in the city this week",f:0},
+ {n:"The Wall Street Journal",u:"https://www.wsj.com/",k:"Quotidiano · dal 1889",ke:"Daily · since 1889",w:"Nato a pochi passi da Wall Street: economia, finanza e la New York che lavora.",we:"Born steps from Wall Street: business, finance and the New York that works.",r:"Le pagine su New York e lo stile di vita",re:"The New York and lifestyle pages",f:0},
+ {n:"New York Magazine",u:"https://nymag.com/",k:"Magazine · dal 1968",ke:"Magazine · since 1968",w:"La rivista della città: cultura, moda, cibo, con i suoi siti The Cut, Grub Street e Curbed.",we:"The city's magazine: culture, fashion, food, with its sites The Cut, Grub Street and Curbed.",r:"Curbed per case e quartieri, Grub Street per mangiare",re:"Curbed for homes and neighbourhoods, Grub Street for food",f:1},
+ {n:"Time Out New York",u:"https://www.timeout.com/newyork",k:"Guida alla città",ke:"City guide",w:"Cosa fare stasera, nel weekend, a Natale: eventi, mostre, locali nuovi.",we:"What to do tonight, this weekend, at Christmas: events, shows, new places.",r:"Things to do e le liste di stagione",re:"Things to do and the seasonal lists",f:2},
+ {n:"Gothamist",u:"https://gothamist.com/",k:"Notizie locali",ke:"Local news",w:"Le notizie di New York raccontate da chi ci vive, dalla metro al meteo.",we:"New York news told by people who live there, from the subway to the weather.",r:"Le notizie del giorno, quartiere per quartiere",re:"Today's news, neighbourhood by neighbourhood",f:2}
+];
 function drawData(){
+ $("nlede").textContent=tr("Per sentire New York ogni mattina: le testate da leggere con il caffè, e cosa cercare in ognuna.","To feel New York every morning: the papers to read with your coffee, and what to look for in each.");
+ $("nnote").textContent=tr("I link aprono i siti delle testate. Alcuni chiedono un abbonamento dopo qualche articolo gratuito.","Links open each publication's site. Some ask for a subscription after a few free articles.");
+ const fl=f=>[tr("Abbonamento","Subscription"),tr("Alcuni articoli gratis","Some free articles"),tr("Gratis","Free")][f];
+ $("papers").innerHTML=NW.map(x=>`<a class="paper" href="${x.u}" target="_blank" rel="noopener"><p class="pk">${esc(tr(x.k,x.ke))}</p><h3 class="pn">${esc(x.n)}</h3><p class="pw">${esc(tr(x.w,x.we))}</p><p class="pr"><b>${tr("Da leggere","Read for")}</b>${esc(tr(x.r,x.re))}</p><span class="pf"><span>${fl(x.f)}</span><i>${tr("Leggi","Read")} →</i></span></a>`).join("");
  $("shops").innerHTML=SH.map(x=>`<article class="shop"><h3>${esc(x[0])}</h3><p class="why">${esc(tr(x[1],x[3]))}</p><p class="where"><b>${tr("Dove","Where")}</b>${esc(tr(x[2],x[4]))}</p></article>`).join("");
  $("places").innerHTML=PL.map(x=>`<article class="place"><div><h3>${esc(x.n)}</h3><p class="meta">${esc(tr(x.m,x.me||x.m))}</p><p class="why">${esc(tr(x.w,x.we))}</p><ul>${x.d.map(d=>`<li><b>${esc(tr(d[0],d[2]))}</b>${esc(tr(d[1],d[3]))}</li>`).join("")}</ul></div><div><div class="roll">${x.f.map(f=>`<figure><img src="img/${f[0]}.jpg" alt="${esc(tr(f[1],f[2]))}"><figcaption>${esc(tr(f[1],f[2]))}</figcaption></figure>`).join("")}</div>${x.f.length>2?`<p class="hint">${tr("Scorri le foto di lato →","Swipe the photos sideways →")}</p>`:''}</div></article>`).join("");
  $("cells").innerHTML=[
